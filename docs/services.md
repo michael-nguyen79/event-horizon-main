@@ -179,7 +179,7 @@ The default playlist is the `MusicPlaylist` asset [`Playlist.asset`](../Assets/B
 
 `IAssetLoader.LoadMusicBundle` provides the default music playlist.
 
-- [`LocalAssetLoader`](../Assets/Modules/Services/Scripts/Assets/LocalAssetLoader.cs) (open source) loads `StreamingAssets/musicbundle` with `AssetBundle.LoadFromFile` and the `Playlist` asset from it. On failure it logs an error and never calls back.
+- [`LocalAssetLoader`](../Assets/Modules/Services/Scripts/Assets/LocalAssetLoader.cs) (open source) loads `StreamingAssets/musicbundle` with `AssetBundle.LoadFromFile` on native targets and in the Editor. A WebGL player uses `UnityWebRequestAssetBundle` asynchronously, because `StreamingAssets` is an HTTP URL. It reports `Busy` during the download, then loads the `Playlist` asset and calls back. Disposal cancels an active download and unloads the bundle. On failure it logs an error and never calls back.
 - The bundle is built with **Assets > Build AssetBundles** ([CreateAssetBundles.cs](../Assets/Editor/CreateAssetBundles.cs)) into `Assets/StreamingAssets/`, which Git ignores. A fresh clone has no music until someone builds the bundle (see [S4](issues/services.md#s4-open-source-builds-have-no-music-until-the-bundle-is-built)).
 - The private `AssetLoader` downloads the bundle from the game server on WebGL, Android, and iOS (`.server/assetbundles/`, see [Server](server.md#asset-bundles)). On standalone it loads `StreamingAssets/musicbundle`, like `LocalAssetLoader`. See [ModulesPrivate: Music bundle download](modules_private.md#music-bundle-download).
 

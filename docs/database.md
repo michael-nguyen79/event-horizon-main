@@ -337,7 +337,7 @@ How schema options change the generated data model:
 | Standalone and Unity Editor | `<project or game folder>/Mods/` (`Application.dataPath + "/../Mods/"`) |
 | Other platforms (iOS, WebGL) | No folder scan. A packed mod can still be added by path when the platform UI offers it. |
 
-A file in the mod folder is a packed mod. A subfolder is a folder mod.
+A file in the mod folder is a packed mod. A subfolder is a folder mod. A missing mod folder means no installed mods and does not log an error. This permits a fresh installation without adding an unsealed `Mods` directory to the root of a macOS app bundle.
 
 ### Merge rules
 

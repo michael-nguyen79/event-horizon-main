@@ -16,6 +16,7 @@ using GameDatabase.Model;
 using Services.Resources;
 using UnityEditor;
 using UnityEngine;
+using EntityId = CombatSimulation.Core.EntityId;
 using Debug = UnityEngine.Debug;
 
 // The M2 same-seed check (phase 4, step 7f): "same battle seed gives the same log twice". Every armed built-in build

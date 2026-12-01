@@ -70,6 +70,9 @@ namespace GameDatabase
             try
             {
                 var info = new DirectoryInfo(path);
+                if (!info.Exists)
+                    return;
+
                 foreach (var fileInfo in info.GetFiles("*", SearchOption.TopDirectoryOnly))
                     TryAddModFromFile(fileInfo.FullName);
 

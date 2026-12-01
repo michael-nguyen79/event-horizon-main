@@ -10,10 +10,16 @@ public class CreateAssetBundles
   	    if (!Directory.Exists(Application.streamingAssetsPath))
     	    Directory.CreateDirectory(_assetBundleDirectory);
 
-  	    BuildPipeline.BuildAssetBundles(
-            _assetBundleDirectory, 
-            BuildAssetBundleOptions.None, 
-            EditorUserBuildSettings.activeBuildTarget);
+        // Native bundle compilation needs safety handles; WebGL reference assemblies omit them.
+        BuildPipeline.BuildAssetBundles(new BuildAssetBundlesParameters
+        {
+            outputPath = _assetBundleDirectory,
+            options = BuildAssetBundleOptions.None,
+            targetPlatform = EditorUserBuildSettings.activeBuildTarget,
+            extraScriptingDefines = EditorUserBuildSettings.activeBuildTarget == BuildTarget.WebGL
+                ? System.Array.Empty<string>()
+                : new[] { "ENABLE_UNITY_COLLECTIONS_CHECKS" }
+        });
 	}
 
     private const string _assetBundleDirectory = "Assets/StreamingAssets";
