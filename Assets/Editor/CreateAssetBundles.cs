@@ -10,13 +10,15 @@ public class CreateAssetBundles
   	    if (!Directory.Exists(Application.streamingAssetsPath))
     	    Directory.CreateDirectory(_assetBundleDirectory);
 
-        // Collections 6.6 requires safety handles when compiling scripts for an AssetBundle.
+        // Native bundle compilation needs safety handles; WebGL reference assemblies omit them.
         BuildPipeline.BuildAssetBundles(new BuildAssetBundlesParameters
         {
             outputPath = _assetBundleDirectory,
             options = BuildAssetBundleOptions.None,
             targetPlatform = EditorUserBuildSettings.activeBuildTarget,
-            extraScriptingDefines = new[] { "ENABLE_UNITY_COLLECTIONS_CHECKS" }
+            extraScriptingDefines = EditorUserBuildSettings.activeBuildTarget == BuildTarget.WebGL
+                ? System.Array.Empty<string>()
+                : new[] { "ENABLE_UNITY_COLLECTIONS_CHECKS" }
         });
 	}
 
