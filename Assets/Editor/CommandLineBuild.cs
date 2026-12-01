@@ -172,9 +172,14 @@ namespace EditorWindows
             Directory.CreateDirectory(cache);
             var assets = AssetDatabase.GetAssetPathsFromAssetBundle(MusicBundle);
             if (assets.Length == 0) throw new BuildFailedException("No assets are assigned to musicbundle.");
-            var manifest = BuildPipeline.BuildAssetBundles(cache,
-                new[] { new AssetBundleBuild { assetBundleName = MusicBundle, assetNames = assets } },
-                BuildAssetBundleOptions.None, target);
+            var manifest = BuildPipeline.BuildAssetBundles(new BuildAssetBundlesParameters
+            {
+                outputPath = cache,
+                bundleDefinitions = new[] { new AssetBundleBuild { assetBundleName = MusicBundle, assetNames = assets } },
+                options = BuildAssetBundleOptions.None,
+                targetPlatform = target,
+                extraScriptingDefines = new[] { "ENABLE_UNITY_COLLECTIONS_CHECKS" }
+            });
             if (manifest == null || !manifest.GetAllAssetBundles().Contains(MusicBundle))
                 throw new BuildFailedException($"{target} music bundle build failed.");
             Directory.CreateDirectory(Application.streamingAssetsPath);

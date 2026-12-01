@@ -1,7 +1,7 @@
 ## Project Overview
 
 Event Horizon is a Unity-based 2D space exploration and combat game with modular architecture. The project uses:
-- Unity 6000.0.75f1 with C# .NET Standard 2.1
+- Unity version: `ProjectSettings/ProjectVersion.txt`; C# .NET Standard 2.1
 - Zenject for dependency injection
 - Custom modular architecture with separate assemblies
 - Data-driven design with JSON-based configuration

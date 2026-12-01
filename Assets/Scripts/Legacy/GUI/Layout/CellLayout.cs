@@ -19,7 +19,7 @@ public class CellLayout : LayoutGroup
 			preferred = Mathf.Max(preferred, LayoutUtility.GetPreferredSize(rect, 0));
 			flexible = Mathf.Max(flexible, LayoutUtility.GetFlexibleSize(rect, 0));
 		}
-		SetLayoutInputForAxis(min + padding.horizontal, preferred + padding.horizontal, flexible + padding.horizontal, 0);
+		SetLayoutInputForAxis(min + padding.horizontal, float.PositiveInfinity, preferred + padding.horizontal, flexible + padding.horizontal, 0);
 	}
 	
 	public override void CalculateLayoutInputVertical()
@@ -33,7 +33,7 @@ public class CellLayout : LayoutGroup
 			preferred = Mathf.Max(preferred, LayoutUtility.GetPreferredSize(rect, 1));
 			flexible = Mathf.Max(flexible, LayoutUtility.GetFlexibleSize(rect, 1));
 		}
-		SetLayoutInputForAxis(min + padding.vertical, preferred + padding.vertical, flexible + padding.vertical, 1);
+		SetLayoutInputForAxis(min + padding.vertical, float.PositiveInfinity, preferred + padding.vertical, flexible + padding.vertical, 1);
 	}
 	
 	public override void SetLayoutHorizontal()

@@ -16,6 +16,7 @@ using GameDatabase.Enums;
 using Services.Resources;
 using UnityEditor;
 using UnityEngine;
+using EntityId = CombatSimulation.Core.EntityId;
 using Debug = UnityEngine.Debug;
 
 // The M1 batch check (phase 4, owner 2026-10-31): every built-in build fights a short core battle without rendering.

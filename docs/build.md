@@ -4,7 +4,7 @@ Android, Windows, Linux, macOS, and iOS have command-line build scripts under `B
 
 | | |
 | --- | --- |
-| Unity version | 6000.0.75f1 ([ProjectVersion.txt](../ProjectSettings/ProjectVersion.txt)) |
+| Unity version | 6000.6.11f1 ([ProjectVersion.txt](../ProjectSettings/ProjectVersion.txt)) |
 | Settings | [ProjectSettings.asset](../ProjectSettings/ProjectSettings.asset), [EditorBuildSettings.asset](../ProjectSettings/EditorBuildSettings.asset) |
 | Packages | [Packages/manifest.json](../Packages/manifest.json), [packages-lock.json](../Packages/packages-lock.json) |
 | Editor scripts | [`Assets/Editor/`](../Assets/Editor/) (compiled into `Assembly-CSharp-Editor`) |
@@ -37,6 +37,36 @@ Android, Windows, Linux, macOS, and iOS have command-line build scripts under `B
 Values on this page come from the working copy on 2026-10-12. `ProjectSettings.asset` has uncommitted changes from the Unity 6 upgrade, and the committed file still has the older values (version 1.12.1, Android SDK 22/33). See [BL3](issues/build.md#bl3-the-committed-project-settings-are-older-than-the-working-copy).
 
 ## Build flow
+
+### Unity 6.6 local Editor setup
+
+Initialize the public runtime submodules before opening a fresh clone:
+
+```bash
+git submodule update --init --recursive -- Assets/ModulesShared Assets/ExpressionParser Assets/Modules/Database/Plugins/NVorbis
+```
+
+For a local open-source Editor, replace `LICENSE_COMMERCIAL` with `LICENSE_OPENSOURCE` in the active target's scripting defines. This checkout uses that configuration for Standalone. Other targets keep their own defines. The commercial setup still requires the private module and platform SDKs described in [Plugins](plugins.md).
+
+Unity 6.6 uses uGUI 2.6, which adds a maximum-size argument to `LayoutGroup.SetLayoutInputForAxis`. The custom layouts keep unlimited maximum sizes. Shared code also qualifies the game's `EntityId` and uses the new serialized-object reference API on Unity 6.6. These compatibility changes live inside the `Assets/ModulesShared` submodule and must be preserved with the parent project's upgrade.
+
+Unity rewrites Player Settings to its current format. The migrated minimum mobile versions are Android API 26 and iOS/tvOS 15.
+
+The `Mods/` directory is optional; a missing directory means no installed mods. Run **Assets > Build AssetBundles** for the active target to create `Assets/StreamingAssets/musicbundle`. The bundle is local, ignored data. Without it, the open-source build logs missing-music errors.
+
+Both the menu and `CommandLineBuild.BuildStandaloneMusic` enable `ENABLE_UNITY_COLLECTIONS_CHECKS` only for bundle script compilation. Collections 6.6 otherwise fails in `NativeList.AsReadOnly` and `AsParallelReader` because the referenced `NativeArray.ReadOnly` constructor requires a safety handle. The macOS Mono Player release build passed with Development off and without adding this define to Player Settings.
+
+The local macOS release validation used Unity 6000.6.11f1, open-source Standalone, Mono, and arm64. `unity command build run --target StandaloneOSX --output-path Builds/Release/macOS/event-horizon.app --options '["DetailedBuildReport"]' --confirm true` produced version 1.13.3 with zero build errors. `AppConfig` was regenerated from Player Settings before the final build; its build number matches the compiled player. The output and reports are local, ignored files under `Builds/Release/`.
+
+The native app ran for 35 seconds without logged errors or exceptions. `codesign --verify --deep --strict` passed. The archive is `Builds/Release/event-horizon-macos-arm64-release-1.13.3.zip`; its entry point and music bundle were verified. This validates the local macOS build; the Windows, Linux, Android, and iOS release targets were not built in this check.
+
+Check script compilation against the open Editor with `unity recompile --project-path .`. Start the game from `Assets/Scenes/LoaderScene.unity`.
+
+Local validation on 2026-12-01 (macOS, open-source Standalone): script compilation passed; the game reached `MainMenuScene`, advanced beyond 30 seconds, and had zero Console errors during play and after stopping. The credits clock now initializes when used, and the developer console waits for database injection before subscribing to events.
+
+Unity also rewrote seven sprite atlases to serialized version 3, removing old packed-sprite cache data. Their source `packables` lists stayed unchanged.
+
+### Manual Editor builds
 
 The following flow describes manual Editor builds. See [Automated platform builds](#automated-platform-builds) for the batch scripts.
 
@@ -191,7 +221,7 @@ The scripts use Unity's existing batch mode. The separate Unity CLI tool is not 
 Example `Builds/build.local.ps1` for this machine:
 
 ```powershell
-$env:UNITY_EDITOR = 'D:\Programs\Unity\6000.0.75f1\Editor\Unity.exe'
+$env:UNITY_EDITOR = 'D:\Programs\Unity\6000.6.11f1\Editor\Unity.exe'
 $env:EH_ANDROID_KEYSTORE_PASSWORD = 'your keystore password'
 $env:EH_ANDROID_KEY_PASSWORD = 'your key password'
 # Optional: defaults are license.keystore in the project root and the configured key alias.

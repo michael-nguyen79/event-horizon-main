@@ -48,6 +48,5 @@ EditorBuildSettings:
     path: Assets/Scenes/CoreExplorationScene.unity
     guid: 03adf507ec554264fb2a5506693f7c8c
   m_configObjects:
-    com.unity.input.settings: {fileID: 11400000, guid: 07d6f9791b7f5664293fa0c9ffc66f36,
-      type: 2}
-  m_UseUCBPForAssetBundles: 0
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
+    com.unity.input.settings: {fileID: 11400000, guid: 07d6f9791b7f5664293fa0c9ffc66f36, type: 2}

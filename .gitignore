@@ -69,6 +69,7 @@ ExportedObj/
 *.csproj
 *.unityproj
 *.sln
+*.slnx
 *.suo
 *.tmp
 *.user
@@ -80,6 +81,9 @@ ExportedObj/
 *.mdb
 *.opendb
 *.VC.db
+
+# Unity AI local checkpoint and editor preferences
+/ProjectSettings/Packages/com.unity.ai.assistant/
 
 # Builds
 *.apk

@@ -23,6 +23,8 @@ namespace ViewModel
 	    private void Initialize(GameSettings gameSettings)
 	    {
 	        _hash = Security.DebugCommands.GetHashCode(SystemInfo.deviceUniqueIdentifier);
+	        if (isActiveAndEnabled)
+	            OnEnable();
 	    }
 
 		public void OnButtonClicked(string key)
@@ -73,12 +75,16 @@ namespace ViewModel
 
 		private void OnEnable()
 		{
+			if (_database == null)
+				return;
+
 			if (!AppConfig.enableCheats || IsBlockedByMod())
 			{
 				GameObject.Destroy(gameObject);
 				return;
 			}
 
+			_database.DatabaseLoaded -= OnDatabaseLoaded;
 			_database.DatabaseLoaded += OnDatabaseLoaded;
 			_value = string.Empty;
 			foreach (var item in Buttons)
@@ -88,7 +94,8 @@ namespace ViewModel
 
 		private void OnDisable()
 		{
-			_database.DatabaseLoaded -= OnDatabaseLoaded;
+			if (_database != null)
+				_database.DatabaseLoaded -= OnDatabaseLoaded;
 		}
 
 		private void OnDatabaseLoaded()

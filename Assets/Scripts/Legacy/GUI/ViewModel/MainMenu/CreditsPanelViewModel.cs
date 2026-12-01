@@ -9,14 +9,9 @@ namespace ViewModel
 		public RectTransform Content;
 		public float TimeInSeconds = 120f;
 
-		private void Start()
-		{
-			if (!_startTime.HasValue)
-				_startTime = Time.time;
-		}
-
 		private void Update()
 		{
+			_startTime ??= Time.time;
 			var deltaTime = (Time.time - _startTime.Value) / TimeInSeconds; 
 			deltaTime -= Mathf.Floor(deltaTime);
 			var panelHeight = Panel.rect.height;
